@@ -38,7 +38,6 @@ public class GameplayManager : MonoBehaviour
     private void ReduceTimer()
     {
         _maxTimer -= Time.deltaTime;
-        Debug.Log(_maxTimer);
     }
 
     private void PlaySFX()

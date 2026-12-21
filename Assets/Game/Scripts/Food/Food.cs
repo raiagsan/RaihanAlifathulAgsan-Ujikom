@@ -28,7 +28,12 @@ public class Food : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.TryGetComponent(out _animal)) return;
+        _animal = other.GetComponentInParent<AnimalController>();
+        
+        if (_animal == null)
+        {
+            Debug.LogWarning("[Food] Cannot found AnimalController component");
+        }
 
         _animal.Destroy();
     }

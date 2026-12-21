@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53459fe2bc3178c4ba50ec8938d6159b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _foodSpeed: 10
+  _foodSpeed: 15
   _foodLifetime: 3
 --- !u!54 &2720180654762228969
 Rigidbody:
@@ -143,7 +143,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
