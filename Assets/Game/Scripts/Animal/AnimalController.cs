@@ -28,4 +28,9 @@ public class AnimalController : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    public void Destroy()
+    {
+        Destroy(gameObject);
+    }
 }

@@ -30,7 +30,7 @@ public class Food : MonoBehaviour
     {
         if (!other.gameObject.TryGetComponent(out _animal)) return;
 
-        Destroy(_animal.gameObject);
+        _animal.Destroy();
     }
 
     private void DestroyFood()

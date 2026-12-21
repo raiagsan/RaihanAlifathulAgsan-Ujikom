@@ -3,9 +3,14 @@ using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
 {
+    [Header("Shoot Settings")]
     [SerializeField] private GameObject _foodPrefab;
     [SerializeField] private Transform _shootPosition;
     [SerializeField] private InputActionReference _shootAction;
+
+    [Header("Audio Reference")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _shootAudio;
 
     private void OnEnable()
     {
@@ -36,5 +41,7 @@ public class PlayerShoot : MonoBehaviour
         if (_foodPrefab == null || _shootPosition == null) return;
 
         Instantiate(_foodPrefab, _shootPosition.position, _shootPosition.rotation);
+
+        _audioSource.PlayOneShot(_shootAudio);
     }
 }

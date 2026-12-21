@@ -7,6 +7,8 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] private TMP_Text _scoreText;
     [SerializeField] private TMP_Text _timerText;
 
+    [SerializeField] private AudioSource _audioSource;
+
     private float _maxTimer;
     private float _initialScore;
     private float _timeDecrease;
@@ -23,6 +25,11 @@ public class GameplayManager : MonoBehaviour
         _maxTimer = 60f;
     }
 
+    private void Start()
+    {
+        PlaySFX();
+    }
+
     private void Update() 
     {
         ReduceTimer();
@@ -32,6 +39,13 @@ public class GameplayManager : MonoBehaviour
     {
         _maxTimer -= Time.deltaTime;
         Debug.Log(_maxTimer);
+    }
+
+    private void PlaySFX()
+    {
+        if (_audioSource == null) return;
+
+        _audioSource.Play();
     }
 }
 
