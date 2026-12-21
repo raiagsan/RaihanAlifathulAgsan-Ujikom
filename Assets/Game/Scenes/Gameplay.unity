@@ -170,8 +170,8 @@ MonoBehaviour:
   - {fileID: 8006627826118316570, guid: 883295023d188fc4594b76ff744c15d5, type: 3}
   _spawnInterval: 2
   _spawnCount: 1
-  _minX: -27
-  _maxX: 27
+  _minX: -23
+  _maxX: 23
   _spawnZ: 25
 --- !u!1 &330585543
 GameObject:

@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class GameplayManager : MonoBehaviour
 {
@@ -37,7 +36,14 @@ public class GameplayManager : MonoBehaviour
 
     private void ReduceTimer()
     {
-        _maxTimer -= Time.deltaTime;
+        float countdown = 0f;
+        countdown += Time.deltaTime;
+        
+        if (countdown == 1f)
+        {
+            _maxTimer -= countdown;
+            Debug.Log($"Timer: {_maxTimer}");
+        }
     }
 
     private void PlaySFX()
