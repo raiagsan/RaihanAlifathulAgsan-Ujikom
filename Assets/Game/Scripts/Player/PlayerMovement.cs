@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Movement Settings")]
     [SerializeField] private float _movementSpeed;
     [SerializeField] private InputActionReference _moveAction;
 
@@ -40,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-        Vector3 movement = Vector3.right * _moveAxis * _movementSpeed * Time.fixedDeltaTime;
+        Vector3 movement = _moveAxis * _movementSpeed * Time.fixedDeltaTime * Vector3.right;
         Vector3 newPosition = _playerRb.position + movement;
 
         _playerRb.MovePosition(newPosition);
