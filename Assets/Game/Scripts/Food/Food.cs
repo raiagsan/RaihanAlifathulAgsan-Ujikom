@@ -7,6 +7,7 @@ public class Food : MonoBehaviour
     [SerializeField] private float _foodLifetime;
 
     private Rigidbody _rb;
+    private AnimalController _animal;
 
     private void Awake()
     {
@@ -27,7 +28,9 @@ public class Food : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        
+        if (!other.gameObject.TryGetComponent(out _animal)) return;
+
+        Destroy(_animal.gameObject);
     }
 
     private void DestroyFood()
